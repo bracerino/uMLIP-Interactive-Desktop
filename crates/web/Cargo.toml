@@ -1,0 +1,20 @@
+[package]
+name = "umlip-web"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+umlip-core = { path = "../core" }
+serde_json.workspace = true
+wasm-bindgen = "=0.2.108"
+js-sys = "0.3"
+pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }
+console_error_panic_hook = "0.1"
+
+[dependencies.web-sys]
+version = "0.3"
+features = ["Window","Document","FontFaceSet","Text","CharacterData","Element","HtmlElement","HtmlInputElement","HtmlTextAreaElement","HtmlSelectElement","HtmlOptionElement","HtmlButtonElement","HtmlCanvasElement","HtmlAnchorElement","HtmlDetailsElement","HtmlIFrameElement","HtmlScriptElement","CanvasRenderingContext2d","CanvasGradient","TextMetrics","DomRect","Node","NodeList","HtmlCollection","Event","EventTarget","MouseEvent","PointerEvent","WheelEvent","KeyboardEvent","InputEvent","DragEvent","DataTransfer","File","FileList","Blob","BlobPropertyBag","Url","FormData","WebSocket","MessageEvent","CloseEvent","Location","Storage","CssStyleDeclaration","DomTokenList","Request","RequestInit","Response","Headers","Clipboard","Navigator","IntersectionObserver","IntersectionObserverEntry","IntersectionObserverInit","ResizeObserver","ResizeObserverEntry","MediaQueryList","Performance","AddEventListenerOptions","ScrollIntoViewOptions","ScrollBehavior","Selection","console"]

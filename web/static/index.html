@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>uMLIP-Interactive</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='10' cy='21' r='8' fill='%232f5fe0'/%3E%3Ccircle cx='23' cy='10' r='6' fill='%238b5cf6'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/boot.js"></script>
+</head>
+<body>
+<header id="top">
+  <button type="button" data-ui="side" title="Show or hide the sidebar" aria-label="Show or hide the sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <strong id="speed">uMLIP-Interactive</strong>
+  <label class="envbox local" title="Python environment. Each MLIP family may need its own.">Environment <select id="env"></select></label>
+  <button type="button" id="envbtn" data-ui="envs" class="local" title="Install or remove the environments of the model families">Models</button>
+  <span id="meters" class="local"></span>
+  <span class="grow"></span>
+  <button type="button" data-ui="find" title="Find a setting (Ctrl+K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg> Find <kbd>Ctrl K</kbd></button>
+  <button type="button" data-ui="view" title="Open a structure, trajectory or data file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></svg> Viewer</button>
+  <button type="button" data-ui="jobs" class="local" title="Scripts running in the background"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg> Jobs <span id="jobcount" hidden>0</span></button>
+  <button type="button" data-ui="theme" title="Light or dark" aria-label="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z"/></svg></button>
+  <button type="button" id="quit" data-ui="quit" class="local" title="Close uMLIP-Interactive" aria-label="Close uMLIP-Interactive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v8M7.500 6.800a7.500 7.500 0 1 0 9 0"/></svg></button>
+</header>
+<div id="busybar"></div>
+<div id="status" hidden></div>
+<aside id="sidebar" aria-label="Settings"><div id="side"></div></aside>
+<div id="grip" title="Drag to resize"></div>
+<main><div id="boot"><i class="wheel"></i><b>Loading the Python environment…</b><span>The first start takes a few seconds (PyTorch and the MLIP packages).</span></div><div id="main"></div></main>
+<section id="drawer" aria-label="Jobs"><header><h3>Jobs</h3><label class="qlimit" title="Further jobs wait in the queue and start by themselves">Run at once <select id="joblimit"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option></select></label><button type="button" class="x" data-ui="jobs" aria-label="Close">×</button></header><div class="cols2"><div id="joblist"></div><div id="jobview"></div></div></section>
+<section id="run" aria-label="Calculation" hidden><i class="rdot"></i><div class="rmain"><div class="rline"><b class="rtitle"></b><span class="rtext"></span><span class="rpct"></span></div><div class="rbar"><i></i></div></div><span class="rtime"></span><button type="button" data-ui="run-log">Log</button><button type="button" class="stop" data-ui="run-stop">Stop</button><button type="button" class="go" data-ui="run-results">Show results</button><button type="button" class="x" data-ui="run-hide" aria-label="Close">×</button></section>
+<div id="toasts" role="status"></div>
+</body>
+</html>

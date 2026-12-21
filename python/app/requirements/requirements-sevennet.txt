@@ -1,0 +1,38 @@
+streamlit==1.67.0
+plotly
+pymatgen==2025.10.7
+matscipy==1.2.0 # required for ASE 3.26
+ase==3.29.0
+#phonopy==2.40.0
+phonopy==2.41.0
+py3Dmol==2.5.0
+
+psutil
+gputil
+
+seekpath==2.2.1
+
+# SevenNet runs on PyTorch (shares the torch 2.8 stack with MACE / CHGNet /
+# orb-models), so the CUDA build of torch is what puts it on the GPU.
+torch==2.8.0
+
+# Installed from the GitHub main branch (0.13.1.dev) rather than the 0.13.0
+# release on PyPI: the SevenNet-Nano checkpoints (7net-nano-4.5 / 5.0 / 5.5 /
+# 6.0) and SevenNet-Omni-i8 / i12 are only registered on the development
+# branch. Pin back to `sevenn==0.13.0` if you do not need those models.
+sevenn @ git+https://github.com/MDIL-SNU/SevenNet.git@main
+
+# cuEquivariance tensor product kernels — the "⚡ cuEquivariance acceleration"
+# option the app offers for SevenNet on GPU. Same model and weights, faster
+# equivariant kernels; CUDA only, ignored on CPU. Without these, SevenNet warns
+# "No tensor product accelerator is enabled" and runs on plain e3nn.
+# This is the `sevenn[cueq12]` extra spelled out — on a CUDA 13 stack, swap the
+# last line for cuequivariance-ops-torch-cu13.
+cuequivariance>=0.6.0,<0.10.0
+cuequivariance-torch>=0.6.0,<0.10.0
+cuequivariance-ops-torch-cu12>=0.6.0,<0.10.0
+
+# D3 dispersion. SevenNet's own D3 is a CUDA kernel that ships with `sevenn`
+# and is GPU-only ("CPU + D3 is not implemented yet"), so torch-dftd provides
+# the same correction when the app runs on CPU.
+torch-dftd
