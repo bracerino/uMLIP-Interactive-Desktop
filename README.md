@@ -10,7 +10,7 @@ uMLIP-Interactive Desktop is the installable version of **[uMLIP-Interactive](ht
 > | **[Original version](https://github.com/bracerino/uMLIP-Interactive)** (Streamlit) | The version described in the article; installed with Python and pip |
 > | **[Online version](https://umlip-interactive.streamlit.app)** | Nothing to install; generates standalone Python scripts for selected calculations |
 
-![The whole sequence: load structures, run in the interface, send a job, view its results](docs/images/demo.gif)
+![The whole sequence: load structures, calculate phonons in the interface, send a job, view its results](docs/images/demo.gif)
 
 ## Installation
 
@@ -70,7 +70,7 @@ To build the app from the source code, see **[docs/DEVELOPMENT.md](docs/DEVELOPM
 
 ![The interface](docs/images/1-interface.png)
 
-**2. Running directly in the interface:** live output, progress and remaining time.
+**2. Running directly in the interface** (here phonons): live output and progress.
 
 ![A calculation running in the interface](docs/images/2-running-in-the-interface.png)
 
@@ -88,7 +88,7 @@ To build the app from the source code, see **[docs/DEVELOPMENT.md](docs/DEVELOPM
 
 **Results and structures** can also be explored in the interface.
 
-![Results](docs/images/results.png)
+![Phonon dispersion and density of states](docs/images/results.png)
 
 ![Structure viewer](docs/images/viewer.png)
 
