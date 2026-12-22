@@ -130,6 +130,8 @@ impl Setup {
         self.uv(app, &dir, &["pip", "install", "--torch-backend", &backend, "--python"], &[&py, Path::new("-r"), &list])?;
         #[cfg(windows)]
         runtime(&env);
+        #[cfg(windows)]
+        if f["windows_fcntl"] == true { stand_in_fcntl(&env); }
         self.say(app, |a| { a.step = "Checking".into(); a.part = 0.96; });
         let mods = f["check"].as_str().unwrap_or("ase");
         let mut c = Command::new(&py);
@@ -200,6 +202,13 @@ fn runtime(env: &Path) {
         let n = e.file_name().to_string_lossy().to_lowercase();
         if n.ends_with(".dll") && ["msvcp140", "vcomp140", "concrt140", "vcruntime140"].iter().any(|p| n.starts_with(p)) && !home.join(&n).exists() { let _ = std::fs::copy(e.path(), home.join(&n)); }
     }
+}
+
+/// SevenNet imports the Unix-only `fcntl` unconditionally, but uses it only to lock files while
+/// precompiling its optional LunaTP kernels: a module with harmless locks lets it run on Windows.
+#[cfg_attr(not(windows), allow(dead_code))]
+fn stand_in_fcntl(env: &Path) {
+    let _ = std::fs::write(env.join("Lib/site-packages/fcntl.py"), "\"\"\"Stand-in for the Unix-only fcntl module on Windows (put here by uMLIP-Interactive).\n\nSevenNet imports fcntl but uses it only to lock files while precompiling its optional\nLunaTP kernels, which are not used on Windows.\"\"\"\nLOCK_SH, LOCK_EX, LOCK_NB, LOCK_UN = 1, 2, 4, 8\n\n\ndef flock(fd, operation):\n    return None\n\n\ndef lockf(fd, cmd, len=0, start=0, whence=0):\n    return None\n");
 }
 
 fn free(dir: &Path) -> u64 {

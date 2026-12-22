@@ -88,6 +88,6 @@ typing-inspection==0.4.5
 tzdata==2026.6
 uncertainties==3.2.3
 urllib3==2.8.1
-vesin==0.7.0
-vesin-torch==0.7.0
+vesin==0.6.2
+vesin-torch==0.6.2
 wcmatch==13.0.1
