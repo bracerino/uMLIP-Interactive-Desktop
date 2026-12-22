@@ -317,7 +317,13 @@ fn fill(n: &mut Node) {
         "download" => {
             let (f, u) = (s(&v, "file"), s(&v, "url"));
             let run = if f.ends_with(".py") && !crate::online() { format!("<button type=button class=\"btn run\" data-run=\"{u}\" data-file=\"{0}\" title=\"Put this script in the job queue, with the loaded structures, and follow it here\">▶ Run as job</button><button type=button class=\"btn run\" data-runin=\"{u}\" data-file=\"{0}\" title=\"Run this script on the structures in a folder of yours; results are saved there\">📂 Run in folder…</button>", esc(f)) } else { String::new() };
-            format!("<a class=\"btn {}\" href=\"/media/{u}/{}\" download=\"{}\">{}<small>{}</small></a>{run}{}", s(&v, "type"), String::from(js_sys::encode_uri_component(f)), esc(f), md::inline(s(&v, "label"), false), size_text(v["size"].as_f64().unwrap_or(0.0)), help(&v))
+            let href = format!("/media/{u}/{}", String::from(js_sys::encode_uri_component(f)));
+            // structures and trajectories also open in the viewer window, below their download
+            let low = f.to_ascii_lowercase();
+            let see = if [".xyz", ".extxyz"].iter().any(|e| low.ends_with(e)) && v["size"].as_f64().unwrap_or(0.0) < 2e8 {
+                format!("<button type=button class=\"btn secondary seetraj\" data-open=\"{href}\" data-name=\"{}\" title=\"Show it in the viewer window: play the steps, energy per step\">🔍 View trajectory</button>", esc(f))
+            } else { String::new() };
+            format!("<a class=\"btn {}\" href=\"{href}\" download=\"{}\">{}<small>{}</small></a>{see}{run}{}", s(&v, "type"), esc(f), md::inline(s(&v, "label"), false), size_text(v["size"].as_f64().unwrap_or(0.0)), help(&v))
         }
         "checkbox" => format!("<label class=check><input type=checkbox {}{dis}><span>{}</span></label>{}", if flag(&v, "v") { "checked" } else { "" }, md::inline(s(&v, "label"), false), help(&v)),
         "radio" => {

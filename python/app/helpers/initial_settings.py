@@ -247,9 +247,9 @@ def setup_geometry_optimization_ui(default_settings, cell_opt_available, save_se
     col_traj, col_plots = st.columns(2)
     with col_traj:
         save_trajectory = st.checkbox(
-            "Save optimization trajectory (.xyz) (⚠️ Currently, do not turn it off for calculations within GUI)",
+            "Save optimization trajectory (.xyz)",
             value=True,
-            help="Save step-by-step trajectory in XYZ format. Disable for large batches to save disk space."
+            help="Keep the step-by-step trajectory (XYZ) to view and download. Disable for large batches to save memory and disk space."
         )
     with col_plots:
         save_plots = st.checkbox(

@@ -27,6 +27,28 @@ GROUPS = {
         ("        model_keys,\n        index=default_model_index\n    )", None,
          "        model_keys,\n        index=_umlip.releases.last(selected_family, model_keys, default_model_index),\n        format_func=_umlip.releases.show,\n        key=f'_umlip_model_{selected_family}',\n    )"),
     ],
+    "softer colours in the geometry optimization plots (no red)": [
+        ("y=a_changes, marker_color='red'))", None, "y=a_changes, marker_color='#f28e2b'))"),
+        ("y=b_changes, marker_color='green'))", None, "y=b_changes, marker_color='#59a14f'))"),
+        ("y=c_changes, marker_color='blue'))", None, "y=c_changes, marker_color='#4e79a7'))"),
+        ("marker_color=['green' if v < 0 else 'red' for v in volume_changes],", None,
+         "marker_color=['#59a14f' if v < 0 else '#f28e2b' for v in volume_changes],"),
+        ("                                    name='Energy',\n                                    line=dict(width=2, color='blue'),", None,
+         "                                    name='Energy',\n                                    line=dict(width=2, color='#4e79a7'),"),
+        ("                                    name='Max Force',\n                                    line=dict(width=2, color='red'),", None,
+         "                                    name='Max Force',\n                                    line=dict(width=2, color='#f28e2b'),"),
+    ],
+    "optimization trajectory can be switched off (the steps are still kept for the convergence check)": [
+        ("            if self.save_trajectory:\n                self.trajectory.append(trajectory_step)\n", None,
+         "            if self.trajectory is not None:\n                self.trajectory.append(trajectory_step)\n"),
+        ("                if self.save_trajectory:\n                    self.trajectory.append(trajectory_step)\n", None,
+         "                if self.trajectory is not None:\n                    self.trajectory.append(trajectory_step)\n"),
+        ("                            opt_name = optimization_params['optimizer']\n", None,
+         "                            logger.trajectory = []   # energy convergence needs the last steps\n"
+         "                            opt_name = optimization_params['optimizer']\n"),
+        ("                            log_queue.put({\n                                'type': 'complete_trajectory',\n", None,
+         "                            if save_traj: log_queue.put({\n                                'type': 'complete_trajectory',\n"),
+    ],
     "one calculation at a time": [
         ("                target=run_mace_calculation,\n", None, "                target=_umlip.in_turn(run_mace_calculation),\n"),
     ],
