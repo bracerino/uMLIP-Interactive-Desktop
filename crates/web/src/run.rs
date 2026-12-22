@@ -27,6 +27,7 @@ pub fn update(r: &Value, running: bool) {
         if ON.replace(false) {
             let good = flag(r, "ok");
             let _ = box_.set_attribute("data-state", "end");
+            let _ = box_.set_attribute("data-ok", if good && !STOP.get() { "1" } else { "0" });
             put(".rtitle", if STOP.get() { "Calculation stopped" } else if good { "Calculation finished" } else { "Calculation ended without a result, see the log" });
             put(".rtext", "");
             put(".rpct", "");

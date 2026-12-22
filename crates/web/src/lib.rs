@@ -6,6 +6,7 @@ mod panels;
 mod plot;
 mod render;
 mod run;
+mod tour;
 mod viewer;
 
 use dom::*;
@@ -299,7 +300,7 @@ fn click(t: &Element) {
     let has = |k: &str| closest(t, &format!("[{k}]"));
     if let Some(o) = has("data-pick") { return pick(attr(&o, "data-pick").parse().unwrap_or(0)); }
     // a click beside the jobs panel closes it, and still does what it was meant for
-    if panels::is_open() && closest(t, "#drawer,#overlay,#pop,#toasts,#run,[data-ui=jobs]").is_none() { panels::toggle_jobs(Some(false)); }
+    if panels::is_open() && closest(t, "#drawer,#overlay,#pop,#toasts,#run,#tourcard,[data-ui=jobs]").is_none() { panels::toggle_jobs(Some(false)); }
     let in_pop = closest(t, "#pop").is_some();
     if let Some(c) = has("data-combo") { if let Some((w, wid, _)) = w_of(&c) { let open = id("pop").is_some_and(|p| attr(&p, "data-for") == wid); if open { close_pop() } else { open_pop(&w) } } return; }
     if !in_pop { close_pop(); }
@@ -319,6 +320,7 @@ fn click(t: &Element) {
     else if let Some(b) = has("data-step") { if let Some((w, wid, _)) = w_of(&b) { let txt = q(&w, "input").map(|i| val(&i)); let _ = w.remove_attribute("data-dirty"); number(&wid, txt, attr(&b, "data-step").parse().unwrap_or(0.0)); } }
     else if let Some(b) = has("data-drop") { if let Some((_, wid, _)) = w_of(&b) { if let Some(p) = props(&wid) { let i = json!(attr(&b, "data-drop").parse::<u64>().unwrap_or(0)); change(&wid, json!(p["v"].as_array().into_iter().flatten().filter(|x| **x != i).collect::<Vec<_>>())); } } }
     else if has("data-examples").is_some() { if let Some((w, ..)) = w_of(t) { examples(w); } }
+    else if has("data-tour").is_some() { tour::start(); }
     else if let Some(b) = has("data-unfile") { if let Some((_, wid, _)) = w_of(&b) { if let Some(p) = props(&wid) { let i = attr(&b, "data-unfile"); change(&wid, json!(p["v"].as_array().into_iter().flatten().filter(|x| s(x, "id") != i).collect::<Vec<_>>())); } } }
     else if let Some(b) = has("data-copy") { if let Some(p) = closest(&b, ".code").and_then(|c| q(&c, ".src")) { let _ = win().navigator().clipboard().write_text(&p.text_content().unwrap_or_default()); b.set_text_content(Some("Copied")); later(1500, move || b.set_text_content(Some("Copy"))); } }
     else if let Some(h) = has("data-sort") { render::table_do(&h, "sort", attr(&h, "data-sort").parse().unwrap_or(0)); }

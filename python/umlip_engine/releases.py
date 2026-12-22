@@ -139,7 +139,8 @@ def show_family(all_families):
 
 
 def last(menu, options, index):
-    """Position of what was chosen before: another order must not change the choice."""
+    """Position of what was chosen before: another order must not change the choice.
+    Only the first value of the menu: the menus have fixed keys, so a changing index cannot bring back an old choice."""
     was = _state().get("_umlip_chosen", {}).get(menu)
     return options.index(was) if was in options else index
 

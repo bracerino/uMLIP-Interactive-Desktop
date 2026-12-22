@@ -10,6 +10,15 @@ uMLIP-Interactive Desktop is the installable version of **[uMLIP-Interactive](ht
 > | **[Original version](https://github.com/bracerino/uMLIP-Interactive)** (Streamlit) | The version described in the article; installed with Python and pip |
 > | **[Online version](https://umlip-interactive.streamlit.app)** | Nothing to install; generates standalone Python scripts for selected calculations |
 
+## Tutorials
+The videos were recorded with the original version. The settings are the same; the appearance and the installation differ.
+
+- 🎥 **Calculations within the interface [YouTube](https://youtu.be/xh98fQqKXaI?si=m0Hysd9dvZis0any)**
+- 🎥 **Using the standalone generated Python script for the calculations [YouTube](https://youtu.be/w6hmvzC2J-8?si=9BYWJuUg7pohL1sw)**
+- 🎥 **Calculating phonons [YouTube](https://www.youtube.com/watch?v=XG3N1fjijfA)**
+- 🎥 **Running MD [YouTube](https://www.youtube.com/watch?v=dKhu1kIuGso)**
+- 🎥 **Using genetic algorithm to obtain candidates for the low-energy distributions of point defects in crystal structure [YouTube](https://youtu.be/SXUsAsatyRQ?si=3MKPwuyHk7AtLNeK)**
+
 ![The whole sequence: load structures, calculate phonons in the interface, send a job, view its results](docs/images/demo.gif)
 
 ## Installation
@@ -111,15 +120,6 @@ To build the app from the source code, see **[docs/DEVELOPMENT.md](docs/DEVELOPM
 }
 ```
 </details>
-
-## Tutorials
-The videos were recorded with the original version. The settings are the same; the appearance and the installation differ.
-
-- 🎥 **Calculations within the interface [YouTube](https://youtu.be/xh98fQqKXaI?si=m0Hysd9dvZis0any)**
-- 🎥 **Using the standalone generated Python script for the calculations [YouTube](https://youtu.be/w6hmvzC2J-8?si=9BYWJuUg7pohL1sw)**
-- 🎥 **Calculating phonons [YouTube](https://www.youtube.com/watch?v=XG3N1fjijfA)**
-- 🎥 **Running MD [YouTube](https://www.youtube.com/watch?v=dKhu1kIuGso)**
-- 🎥 **Using genetic algorithm to obtain candidates for the low-energy distributions of point defects in crystal structure [YouTube](https://youtu.be/SXUsAsatyRQ?si=3MKPwuyHk7AtLNeK)**
 
 ## Supported uMLIPs
 [MACE](https://github.com/ACEsuit/mace) (incl. MACE-MDP, MACE-POLAR-1, [uMOF](https://arxiv.org/abs/2608.28100) and the optional faster [TurboMACE](https://github.com/SMTG-Bham/TurboMACE) engine) ·

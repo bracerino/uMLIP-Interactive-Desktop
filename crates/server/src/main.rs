@@ -143,6 +143,7 @@ async fn main() {
         .route("/api/env", post(set_env))
         .route("/api/quit", post(quit))
         .route("/api/bye", post(bye))
+        .route("/api/tutorial", post(tutorial))
         .merge(jobs::routes())
         .merge(setup::routes())
         .fallback_service(ServeDir::new(root.join("dist")))
@@ -202,6 +203,21 @@ fn running(port: u16, data: &Path) -> Option<String> {
     };
     // all at once: Windows takes its time to refuse a connection
     std::thread::scope(|t| { let l: Vec<_> = (port..=port + 20).map(|p| t.spawn(move || ask(p))).collect(); l.into_iter().filter_map(|h| h.join().ok().flatten()).next() })
+}
+
+/// Folders for the quick tutorial: example structures for "Run in folder", and a place for its jobs.
+async fn tutorial(State(app): State<Ctx>) -> Result<Json<Value>, Fail> {
+    if app.args.online { return Err((StatusCode::FORBIDDEN, "not in the online version".into())); }
+    let (top, from) = (app.workdir.join("Tutorial"), app.root.join("dist").join("examples"));
+    let (structures, jobs) = (top.join("structures"), top.join("jobs"));
+    let made = (|| -> std::io::Result<()> {
+        std::fs::create_dir_all(&structures)?;
+        std::fs::create_dir_all(&jobs)?;
+        for n in ["alpha-Ti.cif", "beta-Ti.cif", "SrTiO3-cubic.cif"] { if !structures.join(n).exists() { std::fs::copy(from.join(n), structures.join(n))?; } }
+        Ok(())
+    })();
+    made.map_err(|e| (StatusCode::INTERNAL_SERVER_ERROR, format!("the tutorial folder could not be made: {e}")))?;
+    Ok(Json(json!({"structures": structures, "jobs": jobs})))
 }
 
 /// End the program from its page; jobs go on.

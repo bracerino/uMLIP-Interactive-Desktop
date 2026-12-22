@@ -11,10 +11,13 @@ from . import releases  # noqa: F401  (used by the changed app.py)
 
 # (first text, text it stops before or None, replacement)
 GROUPS = {
+    "no pointer to the desktop version inside the desktop version": [
+        ("SHOW_DESKTOP_BANNER = True\n", None, "SHOW_DESKTOP_BANNER = False\n"),
+    ],
     "order of the models and families, release month and accuracy next to them": [
         ("    selected_family = st.selectbox(\n", None, "    _umlip.releases.choose_order()\n    family_names = _umlip.releases.families(MODEL_FAMILIES)\n    selected_family = st.selectbox(\n"),
         ("        index=family_names.index(default_family),\n", None,
-         "        index=_umlip.releases.last('family', family_names, family_names.index(default_family)),\n        format_func=_umlip.releases.show_family(MODEL_FAMILIES),\n"),
+         "        index=_umlip.releases.last('family', family_names, family_names.index(default_family)),\n        format_func=_umlip.releases.show_family(MODEL_FAMILIES),\n        key='_umlip_family',\n"),
         ("    family_models = MODEL_FAMILIES[selected_family]\n", None, "    _umlip.releases.chosen('family', selected_family)\n    family_models = MODEL_FAMILIES[selected_family]\n"),
         ("    model_size = family_models[selected_model]\n", None, "    _umlip.releases.chosen(selected_family, selected_model)\n    model_size = family_models[selected_model]\n"),
         ("then pick a specific version below.\"", None, "then pick a specific version below. The date is the release of its newest model.\""),
@@ -22,7 +25,7 @@ GROUPS = {
          "    model_keys = _umlip.releases.models(family_models)\n\n"
          "    default_model_index = model_keys.index(next(iter(family_models)))\n"),
         ("        model_keys,\n        index=default_model_index\n    )", None,
-         "        model_keys,\n        index=_umlip.releases.last(selected_family, model_keys, default_model_index),\n        format_func=_umlip.releases.show,\n    )"),
+         "        model_keys,\n        index=_umlip.releases.last(selected_family, model_keys, default_model_index),\n        format_func=_umlip.releases.show,\n        key=f'_umlip_model_{selected_family}',\n    )"),
     ],
     "one calculation at a time": [
         ("                target=run_mace_calculation,\n", None, "                target=_umlip.in_turn(run_mace_calculation),\n"),

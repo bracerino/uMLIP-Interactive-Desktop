@@ -51,6 +51,10 @@ there under its own name and then deletes it.
 - `uMLIP-Interactive-<version>-Setup.exe`: Windows 10/11, for the current user, no administrator rights
 - `umlip-interactive_<version>_amd64.deb`: `sudo apt install ./umlip-interactive_<version>_amd64.deb`
 
+**Release on GitHub:** raise `version` in `Cargo.toml`, commit, then `git tag v<version> && git push && git push --tags`.
+`.github/workflows/release.yml` builds both installers on GitHub and publishes them as a pre-release of that tag.
+*Run workflow* on the Actions page builds them without a release (download from the run).
+
 On the first start the user ticks the model families; **Models** in the top bar adds or removes them later. Python and the
 packages are downloaded by `uv` (included), nothing else has to be installed. Environments go to
 `models` in the folder chosen in the Windows setup, or to `~/.local/share/umlip-interactive` on Ubuntu (another folder can be chosen before the first one),
